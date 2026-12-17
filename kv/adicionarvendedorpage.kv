@@ -1,0 +1,62 @@
+<AdicionarVendedorPage>:
+    FloatLayout:
+        canvas:
+            Rectangle:
+                pos: self.pos
+                size: self.size
+                source: "icones/bg1.png"
+        Label:
+
+            size_hint: None, None
+            size: self.texture_size[0] + 40, self.texture_size[1] + 20
+
+            pos_hint: {"center_x": 0.5, "top": 0.9}
+
+            text: "Insira o [color=#12b6bf]ID de outro vendedor[/color] para acompanhá-lo"
+            bold: True
+            markup: True
+            padding: (40, 20, 40, 20)
+
+        LabelButton:
+            canvas.before:
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                    source: "icones/botao.png" if self.state == "normal" else "icones/botao_apertado.png"
+            pos_hint: {"right": 0.875, "top": 0.55}
+            size_hint: 0.75, 0.17
+            text: "Adicionar Vendedor"
+            bold: True
+            on_release: app.adicionar_vendedor(id_outro_vendedor.text)
+
+        TextInput:
+            pos_hint: {"right": 0.9, "top": 0.7}
+            size_hint: 0.8, 0.1
+            hint_text: "123"
+            id: id_outro_vendedor
+
+        Label:
+            id: adicionar_vendedor
+            text: ""
+            bold: True
+            pos_hint: {"right": 0.9, "top": 0.35}
+            size_hint: 0.8, 0.1
+
+        FloatLayout:
+            canvas:
+                Color:
+                    rgb: utils.get_color_from_hex("#016472")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            rows: 1
+            pos_hint: {"right": 1, "top": 0.12}
+            size_hint: 1, 0.12
+            ImageButton:
+                pos_hint: {"right": 0.25, "top": 0.9}
+                size_hint: 0.25, 0.8
+                on_press:
+                    root.manager.transition.direction = 'right'
+                    root.manager.current = 'ajustespage'
+                source: "icones/voltar.png"
+

@@ -1,0 +1,116 @@
+<AdicionarVendasPage>:
+    FloatLayout:
+        canvas:
+            Rectangle:
+                pos: self.pos
+                size: self.size
+                source: "icones/bg1.png"
+
+        Label:
+            pos_hint: {"right": 1, "top": 1}
+            size_hint: 1, 0.12
+            text: "Selecione o Cliente"
+            bold: True
+            id: selecionar_cliente
+        ScrollView:
+            pos_hint: {"right": 1, "top": 0.9}
+            size_hint: 1, 0.15
+            GridLayout:
+                rows: 1
+                id: opcao_clientes
+                size_hint_x: None
+                width: self.minimum_width
+                col_default_width: "100dp"
+                col_force_default: True
+
+        Label:
+            pos_hint: {"right": 1, "top": 0.78}
+            size_hint: 1, 0.12
+            text: "Selecione o Produto"
+            bold: True
+            id: selecionar_produto
+
+        ScrollView:
+            pos_hint: {"right": 1, "top": 0.66}
+            size_hint: 1, 0.15
+            GridLayout:
+                rows: 1
+                id: opcao_produtos
+                size_hint_x: None
+                width: self.minimum_width
+                col_default_width: "100dp"
+                col_force_default: True
+
+
+        Label:
+            pos_hint: {"right": 0.7, "top": 0.5}
+            size_hint: 0.4, 0.1
+            text: "Data: 01/07/2007"
+            id: data_vendas
+            bold: True
+        GridLayout:
+            id: opcao_unidades
+            pos_hint: {"right": 1, "top": 0.45}
+            size_hint: 1, 0.1
+            rows: 1
+            LabelButton:
+                id: unidade_kg
+                text: "kg"
+                on_release: app.selecionar_unidades(self.text)
+            LabelButton:
+                id: unidade_unidades
+                text: "unidades"
+                on_release: app.selecionar_unidades(self.text)
+            LabelButton:
+                id: unidade_litros
+                text: "litros"
+                on_release: app.selecionar_unidades(self.text)
+        GridLayout:
+            pos_hint: {"right": 1, "top": 0.19}
+            size_hint: 1, 0.18
+            rows: 1
+            LabelButton:
+                canvas.before:
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                        source: "icones/botao.png" if self.state == "normal" else "icones/botao_apertado.png"
+                text: "Cancelar"
+                bold: True
+                on_press:
+                    root.manager.transition.direction = 'right'
+                    root.manager.current = 'homepage'
+            LabelButton:
+                canvas.before:
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                        source: "icones/botao.png" if self.state == "normal" else "icones/botao_apertado.png"
+                text: "Adicionar Venda"
+                bold: True
+                on_press:
+                    app.adicionar_venda(preco_input.text, quantidade_input.text)
+
+
+
+        GridLayout:
+            cols: 2
+            pos_hint: {"right": 0.9, "top": 0.35}
+            size_hint: 0.8, 0.14
+            Label:
+                text: "Preço (R$)"
+                id: preco_label
+            TextInput:
+                id: preco_input
+                hint_text: "Digite apenas números"
+            Label:
+                id: quantidade_label
+                text: "Quantidade Total"
+            TextInput:
+                id: quantidade_input
+                hint_text: "0"
+
+
+
+
+

@@ -1,0 +1,64 @@
+#:include kv/homepage.kv
+#:include kv/ajustespage.kv
+#:import utils kivy.utils
+#:include kv/adicionarvendaspage.kv
+#:include kv/adicionarvendedorpage.kv
+#:include kv/fotoperfilpage.kv
+#:include kv/todasvendaspage.kv
+#:include kv/vendedorespage.kv
+#:include kv/loginpage.kv
+#:include kv/outrovendedorpage.kv
+
+FloatLayout:
+    canvas:
+        Color:
+            rgb: utils.get_color_from_hex("#011926")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Image:
+        pos_hint: {"right": 1, "top": 0.97}
+        size_hint: 1, 0.25
+        source: "icones/Kivy_logo.png"
+        id: foto_perfil
+
+    ScreenManager:
+        id: screen_manager
+        pos_hint: {"right": 1, "top": 0.7}
+        size_hint: 1, 0.7
+        LoginPage:
+            name: "loginpage"
+            id: loginpage
+
+        HomePage:
+            name: "homepage"
+            id: homepage
+
+        AjustesPage:
+            name: "ajustespage"
+            id: ajustespage
+
+        AdicionarVendasPage:
+            name: "adicionarvendaspage"
+            id: adicionarvendaspage
+
+        AdicionarVendedorPage:
+            name: "adicionarvendedorpage"
+            id: adicionarvendedorpage
+
+        FotoPerfilPage:
+            name: "fotoperfilpage"
+            id: fotoperfilpage
+
+        TodasVendasPage:
+            name: "todasvendaspage"
+            id: todasvendaspage
+
+        VendedoresPage:
+            name: "vendedorespage"
+            id: vendedorespage
+
+        OutroVendedorPage:
+            name: "outrovendedorpage"
+            id: outrovendedorpage

@@ -1,0 +1,53 @@
+<LoginPage>:
+    canvas:
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            source: "icones/bg1.png"
+    FloatLayout:
+        Label:
+            pos_hint: {"right": 0.85, "top": 1}
+            size_hint: 0.7, 0.2
+            markup: True
+            bold: True
+            text: "CONTROLE DE VENDAS"
+        TextInput:
+            pos_hint: {"right": 0.9, "top": 0.75}
+            size_hint: 0.8, 0.1
+            hint_text: "email"
+            id: email_input
+        TextInput:
+            pos_hint: {"right": 0.9, "top": 0.6}
+            size_hint: 0.8, 0.1
+            hint_text: "senha"
+            id: senha_input
+
+        Label:
+            color: "#12B6BF"
+            pos_hint: {"right": 0.7, "top": 0.45}
+            size_hint: 0.4, 0.1
+            text: "Faça seu Login"
+            id: status_login
+            bold: True
+        GridLayout:
+            rows: 1
+            pos_hint: {"right": 1, "top": 0.25}
+            size_hint: 1, 0.18
+            LabelButton:
+                canvas.before:
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                        source: "icones/botao.png" if self.state == "normal" else "icones/botao_apertado.png"
+                text: "Fazer Login"
+                bold: True
+                on_release: app.validacao.fazer_login(email_input.text, senha_input.text)
+            LabelButton:
+                canvas.before:
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                        source: "icones/botao.png" if self.state == "normal" else "icones/botao_apertado.png"
+                text: "Criar Conta"
+                bold: True
+                on_release: app.validacao.criar_conta(email_input.text, senha_input.text)

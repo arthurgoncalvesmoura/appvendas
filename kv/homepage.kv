@@ -1,0 +1,62 @@
+<HomePage>:
+    FloatLayout:
+        canvas:
+            Rectangle:
+                pos: self.pos
+                size: self.size
+                source: "icones/bg1.png"
+        Label:
+            canvas.before:
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                    source: "icones/botao.png"
+
+            size_hint: None, None
+            size: self.texture_size[0] + 40, self.texture_size[1] + 20
+
+            pos_hint: {"center_x": 0.5, "top": 1}
+
+            text: "Total de Vendas: R$0,0"
+            bold: True
+            padding: (20, 20, 20, 20)
+            id: total_vendas
+
+        ScrollView:
+            pos_hint: {"right": 1, "top": 0.8}
+            size_hint: 1, 0.68
+            GridLayout:
+                spacing: 2, 2
+                cols: 1
+                id: lista_vendas
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_height: "90dp"
+                row_force_default: True
+
+        GridLayout:
+            canvas:
+                Color:
+                    rgb: utils.get_color_from_hex("#016472")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            rows: 1
+            pos_hint: {"right": 1, "top": 0.12}
+            size_hint: 1, 0.12
+            ImageButton:
+                on_press:
+                    app.adicionar_clientes()
+                    root.manager.transition.direction = 'left'
+                    root.manager.current = 'adicionarvendaspage'
+                source: "icones/add.png"
+            ImageButton:
+                on_press:
+                    root.manager.transition.direction = 'left'
+                    root.manager.current = 'vendedorespage'
+                source: "icones/salesman.png"
+            ImageButton:
+                on_press:
+                    root.manager.transition.direction = 'left'
+                    root.manager.current = 'ajustespage'
+                source: "icones/settings.png"

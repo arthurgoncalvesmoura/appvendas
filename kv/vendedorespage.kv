@@ -1,0 +1,36 @@
+<VendedoresPage>:
+    FloatLayout:
+        canvas:
+            Rectangle:
+                pos: self.pos
+                size: self.size
+                source: "icones/bg1.png"
+        ScrollView:
+            pos_hint: {"right": 1, "top": 1}
+            size_hint: 1, 0.88
+            GridLayout:
+                cols: 1
+                spacing: 2, 2
+                id: lista_vendedores
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_height: "90dp"
+                row_force_default: True
+
+        FloatLayout:
+            canvas:
+                Color:
+                    rgb: utils.get_color_from_hex("#016472")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            rows: 1
+            pos_hint: {"right": 1, "top": 0.12}
+            size_hint: 1, 0.12
+            ImageButton:
+                pos_hint: {"right": 0.25, "top": 0.9}
+                size_hint: 0.25, 0.8
+                on_press:
+                    root.manager.transition.direction = 'right'
+                    root.manager.current = 'homepage'
+                source: "icones/voltar.png"
