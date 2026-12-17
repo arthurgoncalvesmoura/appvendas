@@ -4,12 +4,17 @@ from telas import *
 from botoes import *
 from bannervenda import BannerVenda
 import requests
+import certifi
 import os
 from functools import partial
 from validacao import *
 from bannervendedor import *
 from datetime import date
+
+os.environ["SSL_CERT_FILE"] = certifi.where()
+
 GUI = Builder.load_file("main.kv")
+
 
 
 class MyApp(App):
