@@ -5,6 +5,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      PIP_CONSTRAINT: ${{ github.workspace }}/.github/pip-constraints.txt
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +28,7 @@ jobs:
             git zip unzip openjdk-17-jdk python3-pip autoconf libtool \
             pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev \
             libtinfo5 cmake libffi-dev libssl-dev
-          python3 -m pip install --upgrade pip
+          python3 -m pip install --upgrade pip==24.3.1
           python3 -m pip install Cython==0.29.33 buildozer==1.6.0
           python3 .github/scripts/patch_buildozer.py
 
