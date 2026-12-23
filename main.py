@@ -78,7 +78,7 @@ class MyApp(App):
         total_vendas = requests.get(
             f"https://aplicativosvendashash-e7c0d-default-rtdb.firebaseio.com/{self.local_id}.json?auth={self.id_token}")
         total_vendas = total_vendas.json()['total_vendas']
-        total_vendas = f"{total_vendas}".replace(',', '.').replace('00', '0')
+        total_vendas = f"{total_vendas}".replace(',', '.')
 
         juncao = ''
         cont = 0
@@ -278,7 +278,7 @@ class MyApp(App):
             preco_total = float(preco) * float(quantidade)
             req_adicional = requests.get(f"https://aplicativosvendashash-e7c0d-default-rtdb.firebaseio.com/{self.local_id}.json?auth={self.id_token}")
             req_adicional_dic = req_adicional.json()
-            adicional = req_adicional_dic['total_vendas'].replace(',', '.').replace('00', '0')
+            adicional = req_adicional_dic['total_vendas'].replace(',', '.')
             juncao = ''
             cont = 0
             for elemento in adicional.split('.'):
